@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Affordable digital micro-services: image enhancement, short video editing, Python automation and HTTP debugging.">
+  <title>Digital Micro Services | Fast, Practical Digital Help</title>
+  <style>
+    :root{--bg:#08111f;--panel:#101d31;--panel2:#14243b;--text:#eef5ff;--muted:#a9bad1;--blue:#36a3ff;--cyan:#62e0df;--line:#263a56}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 85% 0%,#12345a 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.6 Inter,Segoe UI,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+    header{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.08)}.nav{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}
+    .hero{padding:84px 0 62px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+    .eyebrow{display:inline-flex;padding:6px 12px;border:1px solid #28547b;border-radius:99px;color:#a8dcff;background:#0d2741;font-size:13px}
+    h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-1.8px;margin:20px 0}h1 span{color:var(--cyan)}
+    .lead{max-width:650px;color:var(--muted);font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-block;padding:12px 19px;border-radius:12px;font-weight:700;background:linear-gradient(110deg,var(--blue),var(--cyan));color:#061322}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .hero-card{padding:25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#142944,#0d192a);box-shadow:0 24px 70px #0005}
+    .hero-card .big{font-size:44px;font-weight:850;line-height:1;color:var(--cyan)}.hero-card p{color:var(--muted);margin-bottom:0}
+    .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.mini{padding:13px;background:#0a1728;border:1px solid var(--line);border-radius:12px;font-size:13px;color:#d9e8fb}
+    section{padding:48px 0}.section-head{max-width:680px;margin-bottom:26px}h2{font-size:30px;line-height:1.2;margin:0 0 10px}.sub{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{padding:20px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),#0b1727);border-radius:18px;display:flex;flex-direction:column;min-height:260px}
+    .icon{width:42px;height:42px;border-radius:12px;background:#123454;color:var(--cyan);display:grid;place-items:center;font-size:21px;margin-bottom:14px}
+    .card h3{margin:0 0 8px;font-size:18px}.card p{color:var(--muted);font-size:14px;margin:0 0 18px}.price{margin-top:auto;color:var(--cyan);font-weight:800}
+    .portfolio{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project{padding:22px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+    .tag{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--cyan);font-weight:800}.project h3{margin:8px 0}.project p,.project li{color:var(--muted);font-size:14px}
+    .mock{height:115px;border-radius:12px;margin:14px 0;background:linear-gradient(120deg,#143c62,#1d7b91 55%,#a7d9d4);position:relative;overflow:hidden}
+    .mock:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#e8f6ff88;right:22%;top:12px;filter:blur(1px)}
+    .mock.video{background:linear-gradient(120deg,#301b57,#126b8a,#24a6a0)}
+    .mock.code{background:repeating-linear-gradient(0deg,#0c1726,#0c1726 17px,#142a40 18px,#142a40 19px)}
+    .mock.code:after{content:"CSV  →  CLEAN DATA  →  EXPORT";position:absolute;left:18px;top:43px;color:#75e3d6;font:700 13px monospace}
+    .mock.http{background:linear-gradient(135deg,#102b47,#14203b)}.mock.http:after{content:"GET 200 OK     POST 201 CREATED";position:absolute;left:18px;top:43px;color:#8bd5ff;font:700 12px monospace}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:18px;border:1px solid var(--line);border-radius:16px;background:#0d1a2b}
+    .step b{color:var(--cyan);font-size:13px}.step h3{margin:7px 0}.step p{color:var(--muted);font-size:14px;margin:0}
+    .contact{padding:30px;border-radius:22px;border:1px solid #28547b;background:linear-gradient(120deg,#102b49,#102034);display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .contact p{color:var(--muted);margin:6px 0 0}footer{padding:28px 0;color:#8296b1;font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:50px}
+    .note{font-size:12px;color:#8296b1}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:58px}.cards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.navlinks{display:none}.cards,.portfolio,.steps{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}section{padding:34px 0}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">DIGITAL <span>MICRO</span> SERVICES</a><nav class="navlinks"><a href="#services">Services</a><a href="#work">Demo work</a><a href="#process">How it works</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+  <div class="wrap hero"><div><span class="eyebrow">Practical digital help · Remote · Written communication</span><h1>Small tasks.<br><span>Done properly.</span></h1><p class="lead">Affordable help with image enhancement, short-form video editing, Python automation and technical troubleshooting. Clear scope, fixed starting prices and straightforward delivery.</p><div class="actions"><a class="btn" href="#contact">Send a task</a><a class="btn secondary" href="#services">Explore services</a></div></div>
+    <div class="hero-card"><div class="big">€10+</div><h3>Simple, transparent pricing</h3><p>Tell me what you need. I’ll confirm the scope, price and delivery time in writing before starting.</p><div class="mini-grid"><div class="mini">✓ Remote delivery</div><div class="mini">✓ Written updates</div><div class="mini">✓ Small fixed tasks</div><div class="mini">✓ No subscriptions</div></div></div>
+  </div>
+  <section id="services" class="wrap"><div class="section-head"><h2>Services</h2><p class="sub">Choose a focused task or ask for a custom quote. Prices below are introductory starting prices.</p></div><div class="cards">
+    <article class="card"><div class="icon">✦</div><h3>Image Enhancement</h3><p>Brightness, contrast, colour correction, cleanup and practical improvements for product or social images.</p><div class="price">From €10 · 3 images</div></article>
+    <article class="card"><div class="icon">▶</div><h3>Short Video Editing</h3><p>Vertical clips for Reels, Shorts and TikTok, including basic cuts, captions and simple titles.</p><div class="price">From €15 · 30 sec</div></article>
+    <article class="card"><div class="icon">{ }</div><h3>Python Automation</h3><p>Small scripts for repetitive tasks, text processing, CSV cleanup and simple file workflows.</p><div class="price">From €15 · small script</div></article>
+    <article class="card"><div class="icon">⌘</div><h3>HTTP Debugging</h3><p>Review of HTTP requests and responses, headers, status codes, cookies and common integration issues.</p><div class="price">From €15 · basic review</div></article>
+  </div><p class="note">Final price depends on the files, complexity and agreed scope. Security testing, account access bypass and work involving unauthorized systems are not offered.</p></section>
+  <section id="work" class="wrap"><div class="section-head"><h2>Demo work</h2><p class="sub">These are illustrative portfolio demonstrations, not paid client projects.</p></div><div class="portfolio">
+    <article class="project"><span class="tag">Demo 01 · Image</span><div class="mock"></div><h3>Product image refresh</h3><p>Example workflow: improve exposure and contrast, balance colours and prepare a clean image for a product listing.</p></article>
+    <article class="project"><span class="tag">Demo 02 · Video</span><div class="mock video"></div><h3>Vertical promo clip</h3><p>Example workflow: trim a short product clip, add readable captions and format it for a vertical social feed.</p></article>
+    <article class="project"><span class="tag">Demo 03 · Python</span><div class="mock code"></div><h3>CSV cleanup script</h3><p>Example workflow: remove duplicate rows, drop fully empty rows, trim whitespace and export a cleaned CSV file.</p></article>
+    <article class="project"><span class="tag">Demo 04 · HTTP</span><div class="mock http"></div><h3>HTTP request review</h3><p>Example workflow: inspect request method, headers, status code and response structure, then provide a concise findings report.</p></article>
+  </div></section>
+  <section id="process" class="wrap"><div class="section-head"><h2>How it works</h2><p class="sub">A simple process with written communication at every step.</p></div><div class="steps">
+    <div class="step"><b>01 · SEND</b><h3>Describe the task</h3><p>Send the details and relevant files through the platform where you found this page.</p></div>
+    <div class="step"><b>02 · CONFIRM</b><h3>Agree on scope</h3><p>Receive a written quote with the price, delivery time and what is included.</p></div>
+    <div class="step"><b>03 · DELIVER</b><h3>Review and receive</h3><p>Review a preview where appropriate, complete the agreed payment and receive the final files.</p></div>
+  </div></section>
+  <section id="contact" class="wrap"><div class="contact"><div><h2>Have a small task?</h2><p>Send a message through the platform where you found this page. Written communication only.</p></div><a class="btn" href="https://www.revolut.com/" target="_blank" rel="noopener">Payment via Revolut by arrangement</a></div><p class="note">Do not send passwords, private tokens, full payment-card details or other sensitive account information. Payment details are shared privately only after the scope is agreed.</p></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Digital Micro Services · Independent digital services · Remote</div></footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

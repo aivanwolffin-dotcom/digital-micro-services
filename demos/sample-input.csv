@@ -1,0 +1,6 @@
+name,email,city
+ Alice , alice@example.com , Sofia
+Bob,bob@example.com,Plovdiv
+Alice,alice@example.com,Sofia
+ , , 
+Carol,carol@example.com,Varna
